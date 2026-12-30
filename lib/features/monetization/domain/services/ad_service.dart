@@ -52,7 +52,7 @@ class AdRewardResult {
 
 /// Low-level contract for loading and presenting AdMob Rewarded Ads.
 abstract interface class AdService {
-  /// Whether rewarded advertisements are supported on the active runtime platform.
+  /// Whether advertisements are supported on the active runtime platform.
   bool get isSupportedPlatform;
 
   /// Preloads a rewarded ad for [placement] in the background if supported.
@@ -64,6 +64,20 @@ abstract interface class AdService {
 
   /// Disposes any cached ad objects.
   void dispose();
+}
+
+/// Coordinator for high-eCPM non-rewarded full-screen placements (Interstitial
+/// and App Open) with strict frequency caps and lifecycle guards.
+abstract interface class FullScreenAdCoordinator {
+  /// Preloads Interstitial and App Open ads in the background if supported.
+  Future<void> warmupFullScreenAds();
+
+  /// Attempts to show a frequency-capped App Open Ad when the app resumes.
+  Future<void> onAppResumed();
+
+  /// Notifies that the user completed saving a receipt; shows a frequency-capped
+  /// Interstitial Ad at a safe post-save transition boundary.
+  Future<void> onReceiptSaved();
 }
 
 /// High-level orchestrator combining [AdService], [QuotaService], and [PremiumService]

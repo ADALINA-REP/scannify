@@ -8,6 +8,7 @@ import '../../features/monetization/data/services/ad_service_factory.dart';
 import '../../features/monetization/data/services/default_rewarded_ad_service.dart';
 import '../../features/monetization/data/services/local_premium_service.dart';
 import '../../features/monetization/data/services/local_quota_service.dart';
+import '../../features/monetization/data/services/web_ad_service.dart';
 import '../../features/monetization/domain/services/ad_service.dart';
 import '../../features/monetization/domain/services/premium_service.dart';
 import '../../features/monetization/domain/services/quota_service.dart';
@@ -111,6 +112,15 @@ final adServiceProvider = Provider<AdService>((ref) {
   final service = AdServiceFactory.create();
   ref.onDispose(service.dispose);
   return service;
+});
+
+/// Provides the [FullScreenAdCoordinator] for Interstitial and App Open placements.
+final fullScreenAdCoordinatorProvider = Provider<FullScreenAdCoordinator>((ref) {
+  final adService = ref.watch(adServiceProvider);
+  if (adService is FullScreenAdCoordinator) {
+    return adService as FullScreenAdCoordinator;
+  }
+  return const WebAdService();
 });
 
 /// Provides the [RewardedAdService] coordinating rewarded scan unlocks and rewarded exports.

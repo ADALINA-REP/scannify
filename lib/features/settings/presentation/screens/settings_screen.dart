@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/localization/app_localizations.dart';
+import '../../../../core/monetization/admob_initializer.dart';
 import '../../../../core/providers/core_providers.dart';
 import '../../../../core/settings/app_preferences.dart';
 import 'privacy_policy_screen.dart';
@@ -390,6 +391,7 @@ class SettingsScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final prefs = ref.watch(appPreferencesProvider);
     final prefsNotifier = ref.read(appPreferencesProvider.notifier);
+    final quotaAsync = ref.watch(quotaStatusStreamProvider);
     final strings = prefs.strings;
 
     return Scaffold(
@@ -407,7 +409,116 @@ class SettingsScreen extends ConsumerWidget {
             bottom: AppSpacing.xxl,
           ),
           children: <Widget>[
-            // 1. Appearance (Theme Mode)
+            // 1. Daily Quota & Rewarded Scans
+            Text(
+              strings.dailyQuotaTitle,
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: BoxDecoration(
+                color: colors.cardBackground,
+                borderRadius: AppRadii.cardBorderRadius,
+                border: Border.all(color: colors.border),
+              ),
+              child: quotaAsync.when(
+                data: (quota) {
+                  final badgeLabel = quota.isUnlimitedPremium
+                      ? 'PRO'
+                      : strings.quotaScansBadge(
+                          '${quota.totalAvailableScans}/${quota.dailyFreeLimit}',
+                        );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Icon(
+                            Icons.document_scanner_outlined,
+                            color: colors.primaryEmerald,
+                            size: 22,
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Text(
+                              strings.automaticOcrScans,
+                              style: textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.primaryEmerald.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: colors.primaryEmerald.withValues(
+                                  alpha: 0.35,
+                                ),
+                              ),
+                            ),
+                            child: Text(
+                              badgeLabel,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.primaryEmerald,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        strings.freeScansResetSubtitle,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.secondaryText,
+                        ),
+                      ),
+                      if (!quota.isUnlimitedPremium &&
+                          ref.watch(adServiceProvider).isSupportedPlatform)
+                        ...<Widget>[
+                          const SizedBox(height: AppSpacing.md),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              icon: const Icon(Icons.play_circle_outline_rounded),
+                              label: Text(strings.plusOneScanAd),
+                              onPressed: () async {
+                                final result = await ref
+                                    .read(rewardedAdServiceProvider)
+                                    .unlockAdditionalScanWithAd();
+                                if (!context.mounted) return;
+                                if (!result.isRewardGranted &&
+                                    result.userMessage != null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text(result.userMessage!)),
+                                  );
+                                }
+                              },
+                            ),
+                          ),
+                        ],
+                    ],
+                  );
+                },
+                loading: () => const SizedBox(
+                  height: 48,
+                  child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                ),
+                error: (_, _) => Text(strings.automaticOcrScans),
+              ),
+            ),
+
+            const SizedBox(height: AppSpacing.xl),
+
+            // 2. Appearance (Theme Mode)
             Text(
               strings.appearanceTitle,
               style: textTheme.titleMedium?.copyWith(
@@ -533,7 +644,7 @@ class SettingsScreen extends ConsumerWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // 4. Privacy, Local Storage & About Scannify
+            // 5. Privacy, Local Storage & About Scannify
             Text(
               strings.privacyAndAboutTitle,
               style: textTheme.titleMedium?.copyWith(
@@ -571,6 +682,31 @@ class SettingsScreen extends ConsumerWidget {
                       );
                     },
                   ),
+                  FutureBuilder<bool>(
+                    future: AdMobInitializer.isPrivacyOptionsRequired(),
+                    builder: (context, snapshot) {
+                      if (snapshot.data != true) {
+                        return const SizedBox.shrink();
+                      }
+                      return Column(
+                        children: <Widget>[
+                          Divider(color: colors.border, height: 1),
+                          ListTile(
+                            leading: Icon(
+                              Icons.tune_rounded,
+                              color: colors.primaryEmerald,
+                            ),
+                            title: Text(
+                              strings.adPrivacyOptionsTitle,
+                              style: textTheme.titleSmall,
+                            ),
+                            trailing: const Icon(Icons.chevron_right_rounded),
+                            onTap: () => AdMobInitializer.showPrivacyOptionsForm(),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                   Divider(color: colors.border, height: 1),
                   ListTile(
                     leading: Icon(
@@ -597,7 +733,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     title: Text('Scannify', style: textTheme.titleSmall),
                     subtitle: Text(
-                      '${strings.appDescription} • v1.0.0+1',
+                      '${strings.appDescription} • v1.0.3+4',
                       style: textTheme.bodySmall,
                     ),
                   ),

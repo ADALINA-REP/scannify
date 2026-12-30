@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/logging/app_logger.dart';
+import '../../../../core/monetization/admob_initializer.dart';
 
 /// Represents an acquired receipt image from the camera or photo gallery.
 class AcquiredReceiptImage {
@@ -58,6 +59,7 @@ class DefaultImageAcquisitionService implements ImageAcquisitionService {
     required ImageSource source,
     required bool enableCropping,
   }) async {
+    AdLifecycleGuard.suppressNextAppOpen();
     try {
       final XFile? picked = await _imagePicker.pickImage(
         source: source,
@@ -99,6 +101,8 @@ class DefaultImageAcquisitionService implements ImageAcquisitionService {
         message: 'Could not acquire receipt image from device.',
         cause: e,
       );
+    } finally {
+      AdLifecycleGuard.markReturnedFromSystemSheet();
     }
   }
 

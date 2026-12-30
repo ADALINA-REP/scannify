@@ -1183,13 +1183,23 @@ class AppStrings {
   };
 
   String get privacyPolicySubtitle => switch (effective) {
-    AppLanguage.french => 'Traitement 100% sur l\'appareil & zéro traqueur',
-    AppLanguage.spanish => 'OCR 100% en el dispositivo y sin rastreadores',
-    AppLanguage.german => '100% lokale Texterkennung & keine Tracker',
-    AppLanguage.italian => 'OCR 100% sul dispositivo & zero tracciamento',
-    AppLanguage.portuguese => 'OCR 100% no dispositivo e zero rastreadores',
-    AppLanguage.arabic => 'معالجة محلية 100% على الجهاز وبدون أي تتبع',
-    _ => '100% on-device OCR & zero tracking',
+    AppLanguage.french => 'OCR 100% local • Financé par Google AdMob',
+    AppLanguage.spanish => 'OCR 100% en el dispositivo • Con soporte AdMob',
+    AppLanguage.german => '100% lokale Texterkennung • Finanziert durch AdMob',
+    AppLanguage.italian => 'OCR 100% sul dispositivo • Supportato da AdMob',
+    AppLanguage.portuguese => 'OCR 100% no dispositivo • Financiado por AdMob',
+    AppLanguage.arabic => 'معالجة محلية 100% على الجهاز • مدعوم من AdMob',
+    _ => '100% on-device OCR • AdMob supported',
+  };
+
+  String get adPrivacyOptionsTitle => switch (effective) {
+    AppLanguage.french => 'Confidentialité et consentement publicitaire',
+    AppLanguage.spanish => 'Privacidad y consentimiento de anuncios',
+    AppLanguage.german => 'Werbe-Datenschutz & Einwilligung',
+    AppLanguage.italian => 'Privacy e consenso pubblicitario',
+    AppLanguage.portuguese => 'Privacidade e consentimento de anúncios',
+    AppLanguage.arabic => 'خصوصية الإعلانات والموافقة',
+    _ => 'Ad Privacy & Consent',
   };
 
   String get deleteAllDataTitle => switch (effective) {
@@ -1586,30 +1596,30 @@ class AppStrings {
   };
 
   String get privacySection4Title => switch (effective) {
-    AppLanguage.french => '100% Sans Publicité & Respect Total de la Vie Privée',
-    AppLanguage.spanish => '100% Sin Publicidad y Máxima Privacidad',
-    AppLanguage.german => '100% Werbefrei & Vollständige Privatsphäre',
-    AppLanguage.italian => '100% Senza Pubblicità & Massima Privacy',
-    AppLanguage.portuguese => '100% Sem Anúncios e Privacidade Absoluta',
-    AppLanguage.arabic => 'خالٍ من الإعلانات 100% وخصوصية تامة',
-    _ => '100% Ad-Free & Complete Privacy',
+    AppLanguage.french => 'Publicités Google AdMob & Consentement',
+    AppLanguage.spanish => 'Anuncios Google AdMob y Consentimiento',
+    AppLanguage.german => 'Google AdMob Werbung & Einwilligung',
+    AppLanguage.italian => 'Annunci Google AdMob e Consenso',
+    AppLanguage.portuguese => 'Anúncios Google AdMob e Consentimento',
+    AppLanguage.arabic => 'إعلانات Google AdMob والموافقة',
+    _ => 'Google AdMob Ads & User Consent',
   };
 
   String get privacySection4Body => switch (effective) {
     AppLanguage.french =>
-      'Scannify ne contient aucune publicité, aucun traqueur publicitaire et aucun réseau tiers. Toutes les fonctionnalités de numérisation et d\'export sont 100% libres et gratuites.',
+      'Pour rester accessible gratuitement, Scannify utilise Google AdMob (bannières, interstitiels et vidéos récompensées). Les préférences RGPD (UMP) et ATT (iOS) sont respectées. Vos photos de reçus et données financières ne sont jamais partagées avec AdMob.',
     AppLanguage.spanish =>
-      'Scannify no contiene publicidad, rastreadores ni SDKs de terceros. Todas las funciones de escaneo y exportación son completamente gratuitas y libres.',
+      'Para mantenerse gratuito, Scannify muestra anuncios mediante Google AdMob respetando el consentimiento RGPD (UMP) y ATT en iOS. Las fotos de sus recibos y sus datos financieros nunca se envían a AdMob.',
     AppLanguage.german =>
-      'Scannify enthält keinerlei Werbung, Werbetracker oder SDKs von Drittanbietern. Sämtliche Scan- und Exportfunktionen sind vollständig kostenlos und unbegrenzt nutzbar.',
+      'Um kostenlos nutzbar zu bleiben, nutzt Scannify Google AdMob unter Einhaltung der DSGVO-Einwilligung (UMP) und iOS-ATT. Ihre Belegfotos und Finanzdaten werden niemals an AdMob weitergegeben.',
     AppLanguage.italian =>
-      'Scannify non contiene pubblicità, tracker pubblicitari o SDK di terze parti. Tutte le funzionalità di scansione ed esportazione sono completamente libere e gratuite.',
+      'Per restare gratuito, Scannify utilizza Google AdMob nel rispetto del consenso GDPR (UMP) e ATT su iOS. Le foto degli scontrini e i dati finanziari non vengono mai inviati ad AdMob.',
     AppLanguage.portuguese =>
-      'O Scannify não contém anúncios, rastreadores ou SDKs de terceiros. Todas as funcionalidades de digitalização e exportação são totalmente gratuitas e ilimitadas.',
+      'Para permanecer gratuito, o Scannify exibe anúncios via Google AdMob respeitando o consentimento RGPD (UMP) e ATT no iOS. As fotos dos seus recibos e dados financeiros nunca são partilhados com o AdMob.',
     AppLanguage.arabic =>
-      'لا يحتوي Scannify على أي إعلانات أو أدوات تتبع أو مكتبات إعلانية تابعة لجهات خارجية. جميع ميزات المسح الضوئي والتصدير مجانية ومتاحة بالكامل.',
+      'ليبقى التطبيق متاحاً مجاناً، يعرض Scannify إعلانات عبر Google AdMob مع احترام موافقة المستخدم (GDPR وiOS ATT). لا تتم مشاركة صور إيصالاتك أو بياناتك المالية مع AdMob مطلقاً.',
     _ =>
-      'Scannify contains zero advertisements, zero ad trackers, and zero third-party ad networks. All scanning and document export capabilities are 100% free and unrestricted.',
+      'To remain free to use, Scannify displays ads via Google AdMob with full GDPR (UMP) and iOS ATT consent support. Your receipt photos, OCR text, and financial data are never shared with AdMob.',
   };
 
   // Localized category names

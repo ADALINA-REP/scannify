@@ -4,12 +4,14 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/logging/app_logger.dart';
+import '../../../../core/monetization/admob_initializer.dart';
 import '../../domain/services/export_service.dart';
 
 Future<void> dispatchPlatformExportDocument(
   GeneratedExportDocument document,
 ) async {
   File? tempFile;
+  AdLifecycleGuard.suppressNextAppOpen();
   try {
     final tempDir = await getTemporaryDirectory();
     await _cleanupStaleExportTempFiles(tempDir);
@@ -36,6 +38,8 @@ Future<void> dispatchPlatformExportDocument(
       message: 'Failed to open native share sheet for exported file.',
       cause: e,
     );
+  } finally {
+    AdLifecycleGuard.markReturnedFromSystemSheet();
   }
 }
 

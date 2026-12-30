@@ -10,3 +10,9 @@ Future<bool> initializePlatformAdMob() async {
   );
   return false;
 }
+
+bool isPlatformTrackingAuthorized() => false;
+
+Future<bool> isPlatformPrivacyOptionsRequired() async => false;
+
+Future<void> showPlatformPrivacyOptionsForm() async {}

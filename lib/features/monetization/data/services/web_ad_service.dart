@@ -1,8 +1,8 @@
 import '../../domain/services/ad_service.dart';
 
-/// Web/non-mobile implementation of [AdService] where native Google Mobile Ads
-/// SDK is not supported.
-class WebAdService implements AdService {
+/// Web/non-mobile implementation of [AdService] & [FullScreenAdCoordinator]
+/// where native Google Mobile Ads SDK is not supported.
+class WebAdService implements AdService, FullScreenAdCoordinator {
   const WebAdService();
 
   @override
@@ -18,6 +18,15 @@ class WebAdService implements AdService {
       placement: placement,
     );
   }
+
+  @override
+  Future<void> warmupFullScreenAds() async {}
+
+  @override
+  Future<void> onAppResumed() async {}
+
+  @override
+  Future<void> onReceiptSaved() async {}
 
   @override
   void dispose() {}

@@ -203,6 +203,11 @@ class _ReceiptValidationScreenState
         await repository.updateReceipt(receipt);
       } else {
         await repository.saveReceipt(receipt);
+        final isAdFree =
+            ref.read(premiumServiceProvider).currentEntitlements.isAdFree;
+        if (!isAdFree) {
+          await ref.read(fullScreenAdCoordinatorProvider).onReceiptSaved();
+        }
       }
 
       if (mounted && Navigator.of(context).canPop()) {

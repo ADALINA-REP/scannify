@@ -11,7 +11,8 @@ class LocalPremiumService implements PremiumService {
   LocalPremiumService({
     required SharedPreferences sharedPreferences,
     DateTime Function()? clock,
-  }) : _prefs = sharedPreferences {
+  }) : _prefs = sharedPreferences,
+       _clock = clock ?? DateTime.now {
     _currentEntitlements = _loadFromPreferences();
   }
 
@@ -20,6 +21,7 @@ class LocalPremiumService implements PremiumService {
   static const String _keyExpirationIso = 'scannify_premium_expiration_iso';
 
   final SharedPreferences _prefs;
+  final DateTime Function() _clock;
   final StreamController<PremiumEntitlements> _controller =
       StreamController<PremiumEntitlements>.broadcast();
 
@@ -73,10 +75,20 @@ class LocalPremiumService implements PremiumService {
   }
 
   PremiumEntitlements _loadFromPreferences() {
-    return const PremiumEntitlements(
-      isPremiumActive: true,
-      activePlanId: 'unlimited_free',
-      expirationDate: null,
+    final storedActive = _prefs.getBool(_keyIsPremium) ?? false;
+    final planId = _prefs.getString(_keyPlanId);
+    final expirationIso = _prefs.getString(_keyExpirationIso);
+    final expirationDate = expirationIso != null
+        ? DateTime.tryParse(expirationIso)
+        : null;
+
+    final isExpired =
+        expirationDate != null && expirationDate.isBefore(_clock());
+
+    return PremiumEntitlements(
+      isPremiumActive: storedActive && !isExpired,
+      activePlanId: storedActive && !isExpired ? planId : null,
+      expirationDate: storedActive && !isExpired ? expirationDate : null,
     );
   }
 

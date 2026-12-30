@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/dashboard/presentation/screens/home_dashboard_screen.dart';
 import '../../features/export/presentation/screens/export_screen.dart';
+import '../../features/monetization/presentation/widgets/ad_banner_bar.dart';
 import '../../features/ocr/presentation/screens/scanner_screen.dart';
 import '../../features/receipts/domain/entities/receipt.dart';
 import '../../features/receipts/presentation/screens/receipt_details_screen.dart';
@@ -21,16 +22,42 @@ class AppShellScreen extends ConsumerStatefulWidget {
   ConsumerState<AppShellScreen> createState() => _AppShellScreenState();
 }
 
-class _AppShellScreenState extends ConsumerState<AppShellScreen> {
+class _AppShellScreenState extends ConsumerState<AppShellScreen>
+    with WidgetsBindingObserver {
   ScannifyNavTab _currentTab = ScannifyNavTab.dashboard;
   final List<ScannifyNavTab> _tabHistory = <ScannifyNavTab>[];
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(ref.read(rewardedAdServiceProvider).warmupAds());
+      final isAdFree =
+          ref.read(premiumServiceProvider).currentEntitlements.isAdFree;
+      if (!isAdFree) {
+        unawaited(
+          ref.read(fullScreenAdCoordinatorProvider).warmupFullScreenAds(),
+        );
+      }
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      final isAdFree =
+          ref.read(premiumServiceProvider).currentEntitlements.isAdFree;
+      if (!isAdFree) {
+        unawaited(ref.read(fullScreenAdCoordinatorProvider).onAppResumed());
+      }
+    }
   }
 
   Future<void> _openScanner() async {
@@ -98,11 +125,17 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       },
       child: Scaffold(
         body: IndexedStack(index: _currentTab.index, children: pages),
-        bottomNavigationBar: CustomBottomNavigation(
-          currentTab: _currentTab,
-          onTabSelected: _selectTab,
-          onScanPressed: _openScanner,
-          strings: ref.watch(appPreferencesProvider).strings,
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const AdBannerBar(),
+            CustomBottomNavigation(
+              currentTab: _currentTab,
+              onTabSelected: _selectTab,
+              onScanPressed: _openScanner,
+              strings: ref.watch(appPreferencesProvider).strings,
+            ),
+          ],
         ),
       ),
     );

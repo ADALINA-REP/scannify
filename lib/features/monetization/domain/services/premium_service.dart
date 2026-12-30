@@ -10,8 +10,8 @@ class PremiumEntitlements {
   });
 
   const PremiumEntitlements.free()
-    : isPremiumActive = true,
-      activePlanId = 'unlimited_free',
+    : isPremiumActive = false,
+      activePlanId = null,
       expirationDate = null;
 
   final bool isPremiumActive;

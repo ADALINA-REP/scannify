@@ -2,9 +2,10 @@
     <!-- Camera access for real-time receipt acquisition -->
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- Network state & internet used strictly by Google AdMob Rewarded Ads -->
+    <!-- Network state, internet & advertising ID used by Google AdMob -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -42,6 +43,11 @@
             android:name="com.yalantis.ucrop.UCropActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+        <!-- Google Mobile Ads App ID -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-9046523366518719~4799982521" />
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
