@@ -113,8 +113,8 @@ jobs:
       - name: Build Unsigned IPA Archive via Flutter
         run: |
           BUILD_NUM=$((10 + GITHUB_RUN_NUMBER))
-          echo "Building iOS archive with version 1.0 and build number: $BUILD_NUM"
-          flutter build ipa --release --no-codesign --no-tree-shake-icons --build-name=1.0 --build-number=$BUILD_NUM
+          echo "Building iOS archive using pubspec version with build number: $BUILD_NUM"
+          flutter build ipa --release --no-codesign --no-tree-shake-icons --build-number=$BUILD_NUM
 
       - name: Export Signed IPA via App Store Connect API Key
         run: |
